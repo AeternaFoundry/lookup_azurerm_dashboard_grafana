@@ -11,5 +11,12 @@ data "azurerm_dashboard_grafana" "dashboard_grafana_lookup" {
       type         = identity.value.type
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
